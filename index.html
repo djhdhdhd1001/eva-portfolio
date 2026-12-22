@@ -719,6 +719,92 @@
       #certs .cert h3 { font-size: 15px; margin: 2px 0 4px; }
       #certs .cert p { font-size: 13px; margin: 0 0 4px; }
       #certs .issuer { font-size: 11px; }
+      /* ---------- mobile reading (2026-12-22) ---------- */
+      @media (max-width: 640px) {
+        html, body { overflow-x: hidden; }
+        body { font-size: 16px; line-height: 1.8; }
+        .wrap { padding: 0 16px; }
+        header { padding-top: 32px; }
+        h1 { font-size: 38px; }
+        .role { font-size: 14px; }
+        .positioning { font-size: 16px; line-height: 1.85; margin-top: 16px; }
+        .contact { font-size: 15px; }
+        .domains { font-size: 12.5px; line-height: 1.9; }
+        .domains li { display: inline-block; margin: 0 16px 2px 0; }
+        nav { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+        nav::-webkit-scrollbar { display: none; }
+        nav a { flex: 0 0 auto; white-space: nowrap; padding: 0 10px; font-size: 14.5px; min-height: 46px; }
+        .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .ledger div { padding: 16px 10px 14px 0; min-width: 0; }
+        .ledger div + div { padding-left: 14px; }
+        .ledger div:nth-child(odd) { border-left: none; padding-left: 0; }
+        .ledger div:nth-child(even) { border-left: 1px solid var(--line); padding-left: 14px; }
+        .ledger div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+        .ledger .num { font-size: 21px; white-space: normal; overflow-wrap: anywhere; }
+        .ledger .label { font-size: 12.5px; line-height: 1.55; }
+        section { padding-top: 44px; }
+        h2 { font-size: 24px; }
+        .sec-head { gap: 4px 14px; padding-bottom: 12px; }
+        .sec-head p { font-size: 14px; line-height: 1.6; }
+        .case { gap: 16px; padding: 28px 0 30px; }
+        .case-side h3 { font-size: 21px; margin: 12px 0 8px; }
+        .case-side .metric { font-size: 14px; line-height: 1.8; }
+        .case-body { gap: 18px; }
+        .step { gap: 6px; }
+        .step p { font-size: 15.5px; line-height: 1.9; }
+        .flow { font-size: 13px; line-height: 1.95; padding: 12px 14px; }
+        .ai-item { padding: 22px 0; }
+        .ai-item h3 { font-size: 19px; }
+        .ai-item p, .ai-note { font-size: 15.5px; line-height: 1.9; }
+        .evidence-head h3 { font-size: 20px; }
+        .arch li { flex: 1 1 100%; margin-left: 0; margin-top: -1px; padding: 16px; }
+        .arch b { font-size: 15.5px; }
+        .arch span.desc { font-size: 14px; line-height: 1.7; }
+        .tree { font-size: 12.5px; line-height: 1.95; padding: 14px; }
+        .tree details p { font-size: 13.5px; line-height: 1.7; }
+        .eval-table th, .eval-table td { font-size: 14px; line-height: 1.75; padding: 10px 10px 10px 0; }
+        .eval-table th { width: 92px; white-space: normal; }
+        .wf-controls, .fw-runrow, .console-controls { gap: 8px; }
+        .wf-btn, .c-btn { min-height: 44px; padding: 10px 16px; font-size: 14px; }
+        .wf-log { font-size: 12.5px; line-height: 1.85; padding: 12px 14px; }
+        .wf-detail { padding: 16px; }
+        .wf-detail p, .eval-panel p { font-size: 14.5px; line-height: 1.85; }
+        .eval-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; scrollbar-width: none; }
+        .eval-tabs::-webkit-scrollbar { display: none; }
+        .eval-tab { flex: 0 0 auto; white-space: nowrap; min-height: 40px; }
+        .eval-panel { padding: 16px; }
+        .console-bar, .console-controls { padding: 12px 14px; }
+        .console-term { padding: 16px 14px 8px; font-size: 12.5px; line-height: 1.9; }
+        .fw-bar { padding: 14px; }
+        .fw-title { font-size: 16.5px; }
+        .fw-sub { font-size: 13px; line-height: 1.65; }
+        .fw-tabs { width: 100%; margin-left: 0; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; scrollbar-width: none; }
+        .fw-tabs::-webkit-scrollbar { display: none; }
+        .fw-tab { flex: 0 0 auto; white-space: nowrap; min-height: 42px; padding: 9px 15px; font-size: 13.5px; }
+        .fw-panel { padding: 16px 14px 18px; }
+        .fw-legend { font-size: 13px; line-height: 1.7; }
+        .fw-layer-head b { font-size: 15.5px; }
+        .fw-cards, .fw-steps, .fw-fly { grid-template-columns: minmax(0, 1fr) !important; gap: 12px; }
+        .fw-card { width: 100%; padding: 16px; }
+        .fw-card b { font-size: 15.5px; line-height: 1.55; }
+        .fw-card span.d { font-size: 14px; line-height: 1.75; }
+        .fw-card .mono { font-size: 12px; line-height: 1.6; }
+        .fw-step, .fw-fly div { padding: 16px; }
+        .fw-step b, .fw-fly b { font-size: 15.5px; }
+        .fw-step p, .fw-fly p { font-size: 14px; line-height: 1.8; }
+        .fw-detail { padding: 16px; font-size: 14.5px; line-height: 1.85; }
+        .fw-ledger, .fw-note { font-size: 14px; line-height: 1.8; }
+        .fw-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .fw-table { min-width: 600px; font-size: 13px; line-height: 1.65; }
+        .matrix { display: block; overflow-x: visible; }
+        .matrix tbody, .matrix tr { display: block; }
+        .matrix tr { padding: 18px 0; }
+        .matrix tbody th { font-size: 17px; margin-bottom: 6px; }
+        .matrix td { font-size: 15px; line-height: 1.85; }
+        .matrix td.evidence { font-size: 14px; margin-top: 4px; }
+        #certs .cert { padding: 14px 0; }
+        footer { font-size: 13.5px; line-height: 1.7; padding-bottom: 36px; }
+      }
       @media print {
         :root {
           --bg: #ffffff;
