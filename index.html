@@ -142,7 +142,7 @@
       /* ---------- numbers ledger ---------- */
       .ledger {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.45fr) repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.25fr) repeat(3, minmax(0, 1fr));
         border-bottom: 1px solid var(--line);
       }
       .ledger div {
@@ -304,6 +304,278 @@
         font-weight: 700;
       }
 
+      /* ---------- desensitized evidence ---------- */
+      .evidence { padding: 34px 0 6px; }
+      .evidence-head {
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px;
+        margin-bottom: 18px;
+      }
+      .evidence-head h3 {
+        margin: 0; font-family: var(--serif); font-size: 21px; font-weight: 700;
+      }
+      .evidence-head p { margin: 0; color: var(--ink-3); font-size: 13.5px; }
+      .arch {
+        display: flex; flex-wrap: wrap; align-items: stretch; gap: 0;
+        margin: 0 0 14px; padding: 0; list-style: none;
+      }
+      .arch li {
+        flex: 1 1 120px; padding: 14px 14px 12px;
+        background: var(--surface); border: 1px solid var(--line);
+        margin-left: -1px;
+      }
+      .arch li:first-child { margin-left: 0; }
+      .arch .stage {
+        display: block; font-family: var(--mono); font-size: 11.5px;
+        letter-spacing: 0.06em; color: var(--accent); margin-bottom: 6px;
+      }
+      .arch b { display: block; font-size: 15px; line-height: 1.45; }
+      .arch span.desc { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-3); line-height: 1.55; }
+      .arch li.gate { background: var(--accent-soft); border-color: var(--accent); }
+      .loop-note { margin: 0 0 26px; font-size: 14px; color: var(--ink-2); }
+      .loop-note b { color: var(--accent); }
+      .evidence-cols {
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+        gap: clamp(20px, 4vw, 52px);
+      }
+      .evidence-cols h4 {
+        margin: 0 0 12px; font-size: 14px; font-weight: 700;
+        letter-spacing: 0.12em; color: var(--accent);
+      }
+      .tree {
+        margin: 0; padding: 16px 18px; background: var(--surface);
+        border: 1px solid var(--line); font-family: var(--mono);
+        font-size: 13px; line-height: 2; color: var(--ink-2);
+        overflow-wrap: anywhere;
+      }
+      .tree b { color: var(--ink); font-weight: 600; }
+      .eval-table { width: 100%; border-collapse: collapse; }
+      .eval-table th, .eval-table td {
+        text-align: left; vertical-align: top;
+        padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line);
+        font-size: 14.5px; color: var(--ink-2);
+      }
+      .eval-table th { color: var(--ink); font-weight: 700; white-space: nowrap; width: 128px; }
+      @media (max-width: 860px) {
+        .evidence-cols { grid-template-columns: minmax(0, 1fr); }
+        .arch li { flex-basis: 42%; margin-top: -1px; }
+      }
+
+
+      /* ---------- interactive workflow ---------- */
+      .wf-controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px; }
+      .wf-btn {
+        font-family:var(--sans); font-size:14px; font-weight:700; cursor:pointer;
+        padding:9px 18px; border:1px solid var(--accent); background:var(--accent);
+        color:#fff; border-radius:999px; min-height:40px;
+      }
+      .wf-btn:hover { opacity:.88; }
+      .wf-btn.ghost { background:transparent; color:var(--accent); }
+      .wf-btn.ghost[aria-pressed="true"] { background:var(--accent-soft); }
+      .wf-btn:disabled { opacity:.5; cursor:default; }
+      .wf-sample { font-size:13px; color:var(--ink-3); }
+      .arch button {
+        all:unset; box-sizing:border-box; display:block; width:100%; height:100%;
+        cursor:pointer; font-family:var(--sans);
+      }
+      .arch li { transition:background .35s, border-color .35s, transform .35s; position:relative; }
+      .arch li.active { background:var(--accent-soft); border-color:var(--accent); transform:translateY(-3px); }
+      .arch li.done { border-color:var(--accent); }
+      .arch li.done .stage::after { content:" ✓"; color:var(--accent); font-weight:700; }
+      .arch li.gate.blocked, .arch li.blocked { background:#fbeae8; border-color:#c0453a; transform:translateY(-3px); }
+      .arch li.blocked .stage { color:#c0453a; }
+      .arch li.skipped { opacity:.45; }
+      @media (prefers-color-scheme: dark) { .arch li.blocked { background:#3a2320; } }
+      .wf-progress { height:4px; background:var(--line); margin:0 0 14px; overflow:hidden; }
+      .wf-progress i { display:block; height:100%; width:0; background:var(--accent); transition:width .5s ease; }
+      .wf-log {
+        font-family:var(--mono); font-size:13px; line-height:1.9; color:var(--ink-2);
+        background:var(--surface); border:1px solid var(--line); padding:12px 16px;
+        margin:0 0 16px; min-height:52px; overflow-wrap:anywhere;
+      }
+      .wf-log b { color:var(--accent); }
+      .wf-log .bad { color:#c0453a; font-weight:700; }
+      .wf-detail {
+        border:1px solid var(--line); border-left:3px solid var(--accent);
+        background:var(--surface); padding:18px 20px; margin:0 0 26px;
+      }
+      .wf-detail h4 { margin:0 0 8px; font-family:var(--serif); font-size:18px; }
+      .wf-detail p { margin:0 0 8px; color:var(--ink-2); font-size:14.5px; }
+      .wf-detail .io { font-family:var(--mono); font-size:12.5px; color:var(--ink-3); margin:0; }
+      .tree details { border-bottom:1px dashed var(--line); padding:2px 0; }
+      .tree details:last-child { border-bottom:none; }
+      .tree summary { cursor:pointer; font-weight:600; color:var(--ink); }
+      .tree details p { margin:2px 0 8px 18px; font-family:var(--sans); font-size:13px; color:var(--ink-3); line-height:1.6; }
+      .eval-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+      .eval-tab {
+        font-family:var(--sans); font-size:13.5px; font-weight:700; cursor:pointer;
+        padding:7px 14px; border:1px solid var(--line-strong); background:transparent;
+        color:var(--ink-2); border-radius:999px; min-height:36px;
+      }
+      .eval-tab[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+      .eval-panel { border:1px solid var(--line); background:var(--surface); padding:16px 18px; }
+      .eval-panel p { margin:0 0 8px; color:var(--ink-2); font-size:14.5px; }
+      .eval-panel .io { font-family:var(--mono); font-size:12.5px; color:var(--ink-3); margin:0; }
+
+
+      /* ---------- dark console demo ---------- */
+      .console {
+        background:#0c1411; color:#d7e3dc; border:1px solid #1e2e27;
+        border-radius:14px; overflow:hidden; margin-bottom:22px;
+        box-shadow:0 18px 44px rgba(10,30,24,.18);
+        font-family:var(--sans);
+      }
+      .console-bar {
+        display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+        padding:12px 16px; background:#101c17; border-bottom:1px solid #1e2e27;
+      }
+      .console-dots { display:flex; gap:7px; }
+      .console-dots i { width:11px; height:11px; border-radius:50%; display:block; }
+      .console-title { font-family:var(--mono); font-size:13px; color:#9fb8ab; letter-spacing:.02em; }
+      .console-status {
+        margin-left:auto; font-family:var(--mono); font-size:12px; color:#57bda6;
+        border:1px solid #24584a; padding:3px 10px; border-radius:999px;
+      }
+      .console-status.bad { color:#ff8a7a; border-color:#7a352c; }
+      .console-body { display:grid; grid-template-columns:250px minmax(0,1fr); }
+      .console-rail { padding:18px 0 18px 18px; border-right:1px solid #1e2e27; }
+      .rail-stage {
+        all:unset; box-sizing:border-box; display:flex; gap:12px; width:100%;
+        padding:10px 14px 10px 2px; cursor:pointer; position:relative; align-items:flex-start;
+      }
+      .rail-stage::before {
+        content:""; position:absolute; left:10px; top:34px; bottom:-8px;
+        width:1px; background:#24443a;
+      }
+      .rail-stage:last-child::before { display:none; }
+      .rail-dot {
+        flex:0 0 auto; width:21px; height:21px; border-radius:50%; z-index:1;
+        border:1.5px solid #33584b; background:#0c1411; color:#57bda6;
+        display:flex; align-items:center; justify-content:center;
+        font-size:11px; font-weight:700; transition:all .3s;
+      }
+      .rail-stage .r-name { display:block; font-size:14.5px; font-weight:700; color:#cfe0d6; line-height:1.4; }
+      .rail-stage .r-code { display:block; font-family:var(--mono); font-size:11px; color:#6f8a7d; letter-spacing:.05em; }
+      .rail-stage.active .rail-dot { border-color:#57bda6; background:#57bda6; color:#0c1411; box-shadow:0 0 0 5px rgba(87,189,166,.18); }
+      .rail-stage.active .r-name { color:#fff; }
+      .rail-stage.done .rail-dot { border-color:#57bda6; color:#57bda6; }
+      .rail-stage.blocked .rail-dot { border-color:#ff8a7a; background:#ff8a7a; color:#2a100c; box-shadow:0 0 0 5px rgba(255,138,122,.16); }
+      .rail-stage.blocked .r-name { color:#ffb3a6; }
+      .rail-stage.skipped { opacity:.38; }
+      .console-term { padding:18px 20px 8px; min-height:392px; font-family:var(--mono); font-size:13px; line-height:1.95; }
+      .term-line { white-space:pre-wrap; overflow-wrap:anywhere; }
+      .term-line .t { color:#5d7669; }
+      .term-line .ok { color:#57bda6; font-weight:700; }
+      .term-line .warn { color:#e8c476; }
+      .term-line .bad { color:#ff8a7a; font-weight:700; }
+      .term-line .stage { color:#8fd8c4; font-weight:700; }
+      .term-line .dim { color:#8aa396; }
+      .term-cursor { display:inline-block; width:8px; height:15px; background:#57bda6; vertical-align:-2px; animation:blink 1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity:0; } }
+      .console-controls {
+        display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+        padding:14px 16px; border-top:1px solid #1e2e27; background:#101c17;
+      }
+      .c-btn {
+        font-family:var(--sans); font-size:14px; font-weight:700; cursor:pointer;
+        padding:9px 18px; border-radius:999px; min-height:40px;
+        border:1px solid #57bda6; background:#57bda6; color:#0c1411;
+      }
+      .c-btn:hover { opacity:.88; }
+      .c-btn:disabled { opacity:.45; cursor:default; }
+      .c-btn.ghost { background:transparent; color:#9fd8c8; border-color:#33584b; }
+      .c-btn.ghost[aria-pressed="true"] { background:#1d332a; color:#fff; border-color:#57bda6; }
+      .console-controls .wf-sample { color:#6f8a7d; }
+      @media (max-width:760px) {
+        .console-body { grid-template-columns:minmax(0,1fr); }
+        .console-rail { border-right:none; border-bottom:1px solid #1e2e27; padding:14px 0 8px 16px;
+          display:grid; grid-template-columns:1fr 1fr; }
+        .rail-stage::before { display:none; }
+        .console-term { min-height:330px; font-size:12.5px; }
+      }
+
+
+      /* ---------- framework map (light) ---------- */
+      .fw { background:#f2f4f1; color:var(--ink); border:1px solid var(--line); border-radius:14px;
+        overflow:hidden; margin-bottom:22px; box-shadow:0 10px 30px rgba(23,32,28,.07); }
+      .fw-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+        padding:14px 16px; background:#e9ede8; border-bottom:1px solid var(--line); }
+      .fw-title { font-family:var(--serif); font-weight:700; font-size:17px; color:var(--ink); }
+      .fw-sub { font-size:12.5px; color:var(--ink-3); width:100%; margin-top:-4px; }
+      .fw-tabs { margin-left:auto; display:flex; flex-wrap:wrap; gap:8px; }
+      .fw-tab { font-family:var(--sans); font-size:13px; font-weight:700; cursor:pointer;
+        padding:7px 14px; border-radius:8px; border:1px solid var(--line-strong);
+        background:var(--surface); color:var(--ink-2); min-height:36px; }
+      .fw-tab[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+      .fw-panel { padding:18px 16px 20px; display:none; }
+      .fw-panel.on { display:block; }
+      .fw-legend { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:12.5px; color:var(--ink-2); margin-bottom:16px; }
+      .fw-legend i { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; }
+      .fw .c-btn { border-color:var(--accent); background:var(--accent); color:#fff; }
+      .fw .c-btn.ghost { background:var(--surface); color:var(--ink-2); border-color:var(--line-strong); }
+      .fw .c-btn.ghost[aria-pressed="true"] { background:var(--accent-soft); color:var(--accent); border-color:var(--accent); }
+      #fw-gate-fail[aria-pressed="true"] { background:#fbeae7; color:#b23a2e; border-color:#d98a80; }
+      .fw-layer { margin-bottom:18px; }
+      .fw-layer-head { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+      .fw-layer-head b { font-size:15px; color:var(--ink); font-family:var(--serif); }
+      .fw-tag { font-family:var(--mono); font-size:11px; letter-spacing:.06em; color:var(--accent);
+        border:1px solid var(--line-strong); padding:2px 9px; border-radius:999px; background:var(--surface); }
+      .fw-tag.orange { color:#9a6b14; border-color:#d9bd7a; }
+      .fw-tag.green { color:#1e7a45; border-color:#9fd0b2; }
+      .fw-tag.purple { color:#6b4fa1; border-color:#c3b1e3; }
+      .fw-cards { display:grid; gap:10px; }
+      .fw-cards.c3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .fw-cards.c4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+      .fw-cards.c5 { grid-template-columns:repeat(5,minmax(0,1fr)); }
+      .fw-card { all:unset; box-sizing:border-box; display:block; cursor:pointer;
+        background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:13px 14px;
+        box-shadow:0 2px 8px rgba(23,32,28,.04);
+        transition:border-color .3s, background .3s, transform .3s, box-shadow .3s; }
+      .fw-card:hover { border-color:var(--accent); box-shadow:0 4px 14px rgba(14,107,92,.10); }
+      .fw-card .k { display:block; font-family:var(--mono); font-size:11px; color:var(--accent); letter-spacing:.04em; margin-bottom:5px; }
+      .fw-card b { display:block; font-size:14.5px; color:var(--ink); line-height:1.45; }
+      .fw-card span.d { display:block; margin-top:5px; font-size:12.5px; color:var(--ink-2); line-height:1.6; }
+      .fw-card .mono { display:block; margin-top:7px; font-family:var(--mono); font-size:11px; color:var(--ink-3); overflow-wrap:anywhere; }
+      .fw-card.gatecard { border-color:#e3b3ac; background:#fdf4f2; }
+      .fw-card.gatecard .k { color:#b23a2e; }
+      .fw-card.active { border-color:var(--accent); background:var(--accent-soft); transform:translateY(-2px); box-shadow:0 6px 18px rgba(14,107,92,.16); }
+      .fw-card.done { border-color:#7fbfa9; }
+      .fw-card.done b::after { content:" ✓"; color:var(--accent); }
+      .fw-card.blocked { border-color:#c0392b; background:#fbeae7; box-shadow:0 6px 18px rgba(192,57,43,.16); }
+      .fw-ledger { margin-top:10px; padding:10px 14px; border:1px solid #b9d6cb; border-radius:8px;
+        background:var(--accent-soft); font-size:13px; color:var(--ink-2); }
+      .fw-ledger b { color:var(--accent); }
+      .fw-detail { border:1px solid var(--line); border-left:3px solid var(--accent); background:var(--surface);
+        border-radius:8px; padding:14px 16px; font-size:14px; color:var(--ink-2); min-height:54px; }
+      .fw-detail b { color:var(--ink); }
+      .fw-runrow { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:4px 0 16px; }
+      .fw-table { width:100%; border-collapse:collapse; font-size:12.5px; background:var(--surface); }
+      .fw-table th, .fw-table td { border:1px solid var(--line); padding:8px 9px; text-align:left; color:var(--ink-2); vertical-align:top; }
+      .fw-table th { background:#eef1ee; color:var(--ink); font-size:12px; }
+      .fw-chip { display:inline-block; font-family:var(--mono); font-size:11px; padding:1px 7px;
+        border-radius:5px; background:#e3ecf7; color:#2456a6; margin:1px 0; }
+      .fw-chip.full { background:#dcf0e2; color:#1e7a45; }
+      .fw-chip.inc { background:#ece4f7; color:#6b4fa1; }
+      .fw-chip.skip { background:#e8ebe9; color:#75827b; }
+      .fw-note { font-size:13px; color:var(--ink-2); margin:0 0 14px; }
+      .fw-note b { color:#9a6b14; }
+      .fw-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+      .fw-step { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px; box-shadow:0 2px 8px rgba(23,32,28,.04); }
+      .fw-step .n { display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--accent);
+        color:#fff; align-items:center; justify-content:center; font-size:12px; font-weight:700; margin-bottom:8px; }
+      .fw-step b { display:block; color:var(--ink); font-size:14.5px; margin-bottom:5px; }
+      .fw-step p { margin:0; font-size:12.5px; color:var(--ink-2); line-height:1.65; }
+      .fw-fly { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+      .fw-fly div { border-radius:10px; padding:14px; border:1px solid #d5c8ee; background:#f6f2fc; }
+      .fw-fly div:last-child { border-color:#b9d6cb; background:#eef5f1; }
+      .fw-fly b { color:var(--ink); display:block; margin-bottom:6px; font-size:14.5px; }
+      .fw-fly p { margin:0; font-size:12.5px; color:var(--ink-2); line-height:1.7; }
+      @media (max-width:860px) {
+        .fw-cards.c3,.fw-cards.c4,.fw-cards.c5,.fw-steps,.fw-fly { grid-template-columns:minmax(0,1fr); }
+        .fw-tabs { margin-left:0; }
+        .fw-table-wrap { overflow-x:auto; }
+        .fw-table { min-width:640px; }
+      }
+
       /* ---------- skills matrix ---------- */
       .matrix { width: 100%; border-collapse: collapse; }
       .matrix th, .matrix td {
@@ -395,7 +667,7 @@
       /* ---------- responsive ---------- */
       @media (max-width: 860px) {
         .ledger { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .ledger div:nth-child(4) { border-left: none; padding-left: 0; }
+        .ledger div:nth-child(4), .ledger div:nth-child(7) { border-left: none; padding-left: 0; }
         .ledger div:nth-child(n + 4) { border-top: 1px solid var(--line); }
         .case { grid-template-columns: minmax(0, 1fr); gap: 20px; }
         .case-side .metric { margin-top: 10px; }
@@ -438,6 +710,15 @@
         .sec-head { flex-wrap: wrap; gap: 4px 18px; }
       }
 
+      .contact { margin-top: 10px; font-size: 15px; }
+      .contact a { color: inherit; text-decoration: none; font-weight: 600; }
+      #certs { padding-top: 28px; }
+      #certs .sec-head h2 { font-size: 18px; }
+      #certs .sec-head p { font-size: 13px; }
+      #certs .cert { padding: 12px 14px; }
+      #certs .cert h3 { font-size: 15px; margin: 2px 0 4px; }
+      #certs .cert p { font-size: 13px; margin: 0 0 4px; }
+      #certs .issuer { font-size: 11px; }
       @media print {
         :root {
           --bg: #ffffff;
@@ -465,6 +746,7 @@
               并将 <strong>AI 评测与 Agent 工作流</strong>带进日常质量工程。
               交付标准只有一条：覆盖可量化，结论可复现。
             </p>
+            <p class="contact"><a href="tel:13061960105">☎ 13061960105</a></p>
           </div>
           <ul class="domains" aria-label="专业领域">
             <li>Wallet Deposit / Withdrawal</li>
@@ -503,8 +785,12 @@
           <span class="label">法币支付成功率</span>
         </div>
         <div>
+          <span class="num">400<em>+</em></span>
+          <span class="label">自动化用例（测试环境）</span>
+        </div>
+        <div>
           <span class="num">100<em>%</em></span>
-          <span class="label">钱包项目接口覆盖率</span>
+          <span class="label">OpenAPI 接口 / WebAPI 主流程覆盖</span>
         </div>
       </div>
 
@@ -512,14 +798,14 @@
         <section id="cases">
           <div class="sec-head">
             <h2>代表案例</h2>
-            <p>三个项目，同一套方法：拆链路、建矩阵、用数字验收。</p>
+            <p>四个项目，同一套方法：拆链路、建矩阵、用数字验收。</p>
           </div>
 
           <article class="case">
             <div class="case-side">
               <span class="tag">钱包</span>
               <h3>出入金全链路测试</h3>
-              <p class="metric">覆盖 <b>入金确认</b> 与 <b>出金到账</b> 两条资金链路<br />接口覆盖率 <b>100%</b></p>
+              <p class="metric">覆盖 <b>入金确认</b> 与 <b>出金到账</b> 两条资金链路<br />OpenAPI 接口 <b>100%</b> 覆盖<br />WebAPI 主流程 <b>100%</b> 覆盖</p>
             </div>
             <div class="case-body">
               <div class="step">
@@ -545,7 +831,7 @@
               <div class="step">
                 <h4>成果</h4>
                 <p>
-                  钱包项目接口覆盖率达到 <strong>100%</strong>，出入金全链路形成可复现的用例集，异常分支有据可查；
+                  覆盖口径写清：<strong>OpenAPI 接口 100% 覆盖、WebAPI 主流程 100% 覆盖</strong>；出入金全链路形成可复现的用例集，异常分支有据可查；
                   上线前回归按节点逐段放行，资金状态全程可追溯。
                 </p>
               </div>
@@ -617,7 +903,42 @@
               </div>
             </div>
           </article>
+          <article class="case">
+            <div class="case-side">
+              <span class="tag">自动化</span>
+              <h3>钱包平台自动化回归与发版门禁</h3>
+              <p class="metric">测试环境 <b>400+</b> 条用例<br />生产环境 <b>53</b> 条 OpenAPI 用例<br />每日全量约 <b>2 小时</b></p>
+            </div>
+            <div class="case-body">
+              <div class="step">
+                <h4>挑战</h4>
+                <p>
+                  钱包与支付接口多、发布节奏快，只靠提测后手工回归，
+                  既守不住对外接口的主要流程，也很难在灰度发布后快速判断能不能全量。
+                </p>
+              </div>
+              <div class="step">
+                <h4>做法</h4>
+                <p>
+                  接口自动化以 <strong>Python + pytest + requests</strong> 为主，
+                  UI / App 用 <strong>Selenium / Appium</strong> 补齐，报告统一进 <strong>Allure</strong>。
+                  测试环境沉淀 <strong>400+ 条</strong>用例（OpenAPI 300+、WebAPI 100+），
+                  每天定时全量执行一轮，约 2 小时，结果同步到团队协作工具并附 Allure 报告；
+                  失败用例登记到缺陷系统跟进，不让失败只停留在报告里。
+                </p>
+              </div>
+              <div class="step">
+                <h4>成果</h4>
+                <p>
+                  生产环境保留 <strong>53 条 OpenAPI 用例</strong>覆盖对外主要流程；
+                  灰度发布后先跑线上回归，通过再全量发布，自动化成为发版门禁。
+                  覆盖口径同步写清：<strong>OpenAPI 接口 100% 覆盖、WebAPI 主流程 100% 覆盖</strong>。
+                </p>
+              </div>
+            </div>
+          </article>
         </section>
+
 
         <section id="ai">
           <div class="sec-head">
@@ -626,29 +947,175 @@
           </div>
           <div class="ai-grid">
             <div class="ai-item">
-              <h3><span>QA SKILL</span>测试方法沉淀为技能</h3>
+              <h3>QA 技能<span>测试方法沉淀为技能</span></h3>
               <p>
-                将用例设计、覆盖矩阵与缺陷分析的方法论封装为可复用的 QA Skill，
+                将用例设计、覆盖矩阵与缺陷分析的方法论封装为可复用的 QA 技能，
                 让经验从个人习惯变成团队可调用、可迭代的资产。
               </p>
             </div>
             <div class="ai-item">
-              <h3><span>MOBILE QA CONSOLE</span>移动端测试工作台</h3>
+              <h3>移动端测试工作台</h3>
               <p>
                 自建移动端 QA 工作台，集中管理设备、执行与结果查看，
                 减少真机测试中的重复操作与信息散落。
               </p>
             </div>
             <div class="ai-item">
-              <h3><span>AGENT WORKFLOW</span>Agent 辅助工作流</h3>
+              <h3>Agent 辅助工作流</h3>
               <p>
                 用 Agent 辅助用例生成、缺陷归因与回归执行，
                 人工负责判定标准与最终复核——效率交给机器，结论由人签字。
               </p>
             </div>
           </div>
+          <div class="evidence">
+            <div class="evidence-head">
+              <h3>AI 测试工作流</h3>
+              <p>从需求评审到上线验收，AI 辅助贯穿测试全周期，准入准出守底线，回归与复盘回知识库。钱包业务知识库 211 个知识块、12 个主题支撑全程。</p>
+            </div>
+            <div class="fw">
+              <div class="fw-bar">
+                <span class="fw-title">AI 测试工作流</span>
+                <div class="fw-tabs" role="tablist">
+                  <button class="fw-tab" type="button" role="tab" aria-selected="true" data-panel="fw-p0">总览</button>
+                  <button class="fw-tab" type="button" role="tab" aria-selected="false" data-panel="fw-p1">覆盖矩阵</button>
+                  <button class="fw-tab" type="button" role="tab" aria-selected="false" data-panel="fw-p2">准入准出</button>
+                  <button class="fw-tab" type="button" role="tab" aria-selected="false" data-panel="fw-p3">回归与复盘</button>
+                </div>
+                <span class="fw-sub">从需求评审到上线验收，AI 辅助贯穿测试全周期，准入准出守底线，回归与复盘回知识库。钱包业务知识库 211 个知识块、12 个主题支撑全程。</span>
+              </div>
+              <div class="fw-panel on" id="fw-p0">
+            <div class="fw-legend">
+              <span><i style="background:#0e6b5c"></i>入口</span>
+              <span><i style="background:#2e9e6b"></i>主流程</span>
+              <span><i style="background:#c99a2e"></i>专项测试 / 挂起</span>
+              <span><i style="background:#c0392b"></i>准入准出 不过不放行</span>
+              <span><i style="background:#2456a6"></i>测试记录</span>
+              <span><i style="background:#7a5fb5"></i>回归复盘 / 自动化</span>
+            </div>
+            <div class="fw-runrow">
+              <button class="c-btn" id="fw-run" type="button">▶ 运行核心流程</button>
+              <button class="c-btn ghost" id="fw-gate-pass" type="button" aria-pressed="true">准出通过</button>
+              <button class="c-btn ghost" id="fw-gate-fail" type="button" aria-pressed="false">准出拦截</button>
+            </div>
+            <div class="fw-layer">
+              <div class="fw-layer-head"><b>0 · 需求评审</b></div>
+              <div class="fw-cards c3">
+                <button type="button" class="fw-card " data-detail="需求评审：识别需求来源与类型，判定走哪条链：快速验证、完整测试还是缺陷复测"><span class="k">需求评审</span><b>需求评审</b><span class="d">识别需求来源与类型，判定走哪条链：快速验证、完整测试还是缺陷复测</span><span class="mono">快速验证 / 主流程 / 缺陷复测</span></button>
+                <button type="button" class="fw-card " data-detail="页面资产：Web 需求先建页面清单，未登记的页面先登记再测"><span class="k">测试资产</span><b>页面资产清单</b><span class="d">Web 需求先建页面清单，未登记的页面先登记再测</span><span class="mono">页面清单 · 查询 / 登记</span></button>
+                <button type="button" class="fw-card " data-detail="业务知识库：状态机、边界与规则的事实源，检索优先于推理。钱包业务已沉淀 211 个知识块、12 个主题"><span class="k">业务知识库</span><b>业务知识库 · 211 知识块</b><span class="d">状态机、边界与规则的事实源，检索优先于推理</span><span class="mono">12 个主题 · 编号文档</span></button>
+              </div>
+            </div>
+            <div class="fw-layer">
+              <div class="fw-layer-head"><b>1 · 测试计划</b></div>
+              <div class="fw-cards c4">
+                <button type="button" class="fw-card " data-detail="覆盖矩阵：7 类需求 × 6 环节矩阵决定每步跑多深，计划先行"><span class="k">测试计划</span><b>覆盖矩阵制定</b><span class="d">7 类需求 × 6 环节矩阵决定每步跑多深，计划先行</span><span class="mono">计划记录</span></button>
+                <button type="button" class="fw-card " data-detail="挂起待提测：PRD 未定或依赖未就绪时挂起，不硬跑、不假装完成"><span class="k">挂起待提测</span><b>挂起待提测</b><span class="d">PRD 未定或依赖未就绪时挂起，不硬跑、不假装完成</span><span class="mono">挂起 / 恢复</span></button>
+                <button type="button" class="fw-card " data-detail="独立评审：找覆盖缺口，结论回流矩阵"><span class="k">独立评审</span><b>独立覆盖评审</b><span class="d">独立评审找覆盖缺口，结论回流矩阵</span><span class="mono">小改动快速通道</span></button>
+                <button type="button" class="fw-card " data-detail="缺陷复测与真机验证走独立通道，不挤占主流程"><span class="k">专项验证</span><b>缺陷复测 / 真机验证</b><span class="d">缺陷复测与真机验证走独立通道，不挤占主流程</span><span class="mono">定向复测</span></button>
+              </div>
+            </div>
+            <div class="fw-layer">
+              <div class="fw-layer-head"><b>2 · 核心测试流程（测试点梳理 → 测试报告 + 结果同步）</b></div>
+              <div class="fw-cards c5" id="fw-core">
+                <button type="button" class="fw-card " data-detail="测试点梳理：拆需求出测试点与口径，人工确认后才放行"><span class="k">测试点梳理</span><b>测试点梳理</b><span class="d">拆需求出测试点与口径，人工确认后才放行</span><span class="mono">测试点清单 · 建测试记录</span></button>
+                <button type="button" class="fw-card gatecard" data-detail="用例生成：前置检查通过才生成用例，逐格落覆盖矩阵"><span class="k">用例设计</span><b>用例生成</b><span class="d">前置检查通过才生成用例，逐格落覆盖矩阵</span><span class="mono">前置校验 · 写入测试记录</span></button>
+                <button type="button" class="fw-card gatecard" data-detail="测试执行：接口 / Web / App 入口统一过准入准出，事件全记录"><span class="k">测试执行</span><b>测试执行</b><span class="d">测试执行入口统一过准入准出，事件全记录</span><span class="mono">执行准入 · 执行记录</span></button>
+                <button type="button" class="fw-card gatecard" data-detail="测试报告：置信度判定 + 记录核对，没处理完不算通过"><span class="k">测试报告</span><b>测试报告</b><span class="d">置信度判定 + 记录核对，没处理完不算通过</span><span class="mono">进度校验 · 记录核对</span></button>
+                <button type="button" class="fw-card " data-detail="结果同步：同步到外部平台，可选步骤不阻塞主链"><span class="k">结果同步</span><b>结果同步</b><span class="d">用例导入外部平台，可选步骤不阻塞主链</span><span class="mono">导出 / 同步</span></button>
+              </div>
+              <div class="fw-ledger"><b>测试记录贯穿全程：</b>每阶段产物写入同一份测试记录，阶段出口自动记账——记录未处理完，下一阶段入口直接拒绝。</div>
+            </div>
+            <div class="fw-layer">
+              <div class="fw-layer-head"><b>3 · 回归与复盘</b></div>
+              <div class="fw-cards c4">
+                <button type="button" class="fw-card " data-detail="回归复盘：核对产物与准入准出，全过程可追溯"><span class="k">收尾</span><b>回归复盘</b><span class="d">计划记录关闭，全过程可追溯</span><span class="mono">收尾核对</span></button>
+                <button type="button" class="fw-card " data-detail="回归 → 规则 → 沉淀：问题归因成规则，回写知识库与矩阵"><span class="k">回归与复盘</span><b>回归 → 规则 → 沉淀</b><span class="d">问题归因成规则，回写知识库与矩阵</span><span class="mono">同步更新</span></button>
+                <button type="button" class="fw-card " data-detail="问题登记：每条问题登记，采纳 / 不采纳 / 驳回都有结论"><span class="k">问题登记</span><b>问题登记</b><span class="d">每条问题登记处理，采纳 / 不采纳 / 驳回都有结论</span><span class="mono">问题记录</span></button>
+                <button type="button" class="fw-card gatecard" data-detail="回归校验：回归基线防漂移，规则改动先过回归再上线"><span class="k">回归校验</span><b>回归校验</b><span class="d">回归基线防漂移，规则改动先过回归再上线</span><span class="mono">回归校验</span></button>
+              </div>
+            </div>
+            <div class="fw-detail" id="fw-detail">点任意卡片看这一环的职责；点「运行核心流程」看测试点梳理到报告怎么走，准出拦截时停在哪。</div>
+</div>
+              <div class="fw-panel" id="fw-p1">
+            <p class="fw-note"><b>7 类需求 × 6 环节覆盖矩阵</b>：由覆盖矩阵决定每一步跑多深——大需求全量、小优化增量、bug 走回归复测，不一刀切。</p>
+            <div class="fw-table-wrap"><table class="fw-table">
+              <thead><tr><th>需求类型</th><th>测试点梳理</th><th>用例设计</th><th>结果同步</th><th>测试执行</th><th>测试报告</th></tr></thead>
+              <tbody><tr><th>大型新需求</th><td><span class="fw-chip full">full</span></td><td><span class="fw-chip full">full</span></td><td><span class="fw-chip full">full</span></td><td><span class="fw-chip full">full</span></td><td><span class="fw-chip full">full</span></td></tr><tr><th>小型优化</th><td><span class="fw-chip inc">incremental</span></td><td><span class="fw-chip inc">incremental</span></td><td><span class="fw-chip inc">incremental</span></td><td><span class="fw-chip inc">incremental</span></td><td><span class="fw-chip inc">incremental</span></td></tr><tr><th>线上缺陷</th><td><span class="fw-chip inc">replay</span></td><td><span class="fw-chip inc">regression</span></td><td><span class="fw-chip skip">skip</span></td><td><span class="fw-chip full">retest</span></td><td><span class="fw-chip full">full</span></td></tr><tr><th>前端改动</th><td><span class="fw-chip inc">design-diff</span></td><td><span class="fw-chip inc">界面用例</span></td><td><span class="fw-chip skip">skip</span></td><td><span class="fw-chip full">Web 执行</span></td><td><span class="fw-chip inc">visual</span></td></tr><tr><th>App 端</th><td><span class="fw-chip inc">design</span></td><td><span class="fw-chip inc">App 用例</span></td><td><span class="fw-chip skip">skip</span></td><td><span class="fw-chip full">真机执行</span></td><td><span class="fw-chip inc">device</span></td></tr><tr><th>接口与数据</th><td><span class="fw-chip full">contract</span></td><td><span class="fw-chip full">接口用例</span></td><td><span class="fw-chip full">full</span></td><td><span class="fw-chip full">接口执行</span></td><td><span class="fw-chip full">full</span></td></tr><tr><th>安全与合规</th><td><span class="fw-chip full">risk</span></td><td><span class="fw-chip full">滥用场景</span></td><td><span class="fw-chip full">full</span></td><td><span class="fw-chip full">security</span></td><td><span class="fw-chip full">full</span></td></tr></tbody>
+            </table></div>
+</div>
+              <div class="fw-panel" id="fw-p2">
+            <p class="fw-note"><b>产物准入（不过不放行）</b>：个人记忆不构成锁定——关键节点在入口处强制封锁，缺前置产物或记录未处理完时，直接拒绝进入下一阶段。</p>
+            <div class="fw-cards c3" style="margin-bottom:10px">
+              <button type="button" class="fw-card gatecard" data-detail="用例准入：测试点产物存在且验过、版本锁定，三道校验全过才生成用例"><span class="k">准入准出</span><b>用例准入</b><span class="d">测试点产物存在且验过、版本锁定，三道校验全过才生成用例</span><span class="mono">前置校验</span></button><button type="button" class="fw-card gatecard" data-detail="API / Web / App 执行入口：测试记录须经人工审核，执行前写回执并查口径一致性"><span class="k">准入准出</span><b>API / Web / App 执行入口</b><span class="d">测试记录须经人工审核，执行前写回执并查口径一致性</span><span class="mono">执行准入</span></button><button type="button" class="fw-card gatecard" data-detail="报告准入：判定结果与记录核对，没处理完不算通过"><span class="k">报告准入</span><b>报告准入</b><span class="d">判定结果与记录核对，没处理完不算通过</span><span class="mono">记录全阶段核对</span></button>
+            </div>
+            <div class="fw-cards c3" style="margin-bottom:18px">
+              <button type="button" class="fw-card gatecard" data-detail="提交前回归校验：回归基准集防漂移，模型或规则改动导致结论漂移即拦截"><span class="k">提交前校验</span><b>提交前回归校验</b><span class="d">回归基准集防漂移，模型或规则改动导致结论漂移即拦截</span><span class="mono">回归校验 · 结论不漂移</span></button>
+            </div>
+            <div class="fw-layer-head"><b>测试记录的生命周期</b></div>
+            <div class="fw-table-wrap"><table class="fw-table">
+              <thead><tr><th>阶段</th><th>记录内容</th><th>准入准出 / 校验</th></tr></thead>
+              <tbody>
+                <tr><th>测试点梳理出口</th><td>建账 → 写测试点 → 发链接，出口记准入检查</td><td>口径与测试点一致才放行</td></tr>
+                <tr><th>用例设计出口</th><td>写用例入测试记录 → 发链接，出口记准出审核通过</td><td>未审核通过不进测试执行</td></tr>
+                <tr><th>测试执行</th><td>执行事件全记录，同步回测试记录</td><td>入口须有回执；没处理完不算通过，报告不算通过</td></tr>
+              </tbody>
+            </table></div>
+</div>
+              <div class="fw-panel" id="fw-p3">
+            <p class="fw-note"><b>测试收尾五步（固定顺序）</b>：触发词「收尾 / 可以收尾了」——禁止只回复不做事，缺一步不算完成。</p>
+            <div class="fw-steps">
+              <div class="fw-step"><span class="n">1</span><b>结论卡片置顶</b><p>通过 / 带风险通过 / 不通过 置顶，共性与待核项、关键风险一并写清。</p></div>
+              <div class="fw-step"><span class="n">2</span><b>问题登记</b><p>消费本单全部问题，逐条登记采纳 / 不采纳 / 驳回，有结论才关。</p></div>
+              <div class="fw-step"><span class="n">3</span><b>新增 Skill（如有）</b><p>可复用的方法沉淀成新技能，版本号同步升级。</p></div>
+              <div class="fw-step"><span class="n">4</span><b>知识库沉淀</b><p>本单新知识写回知识库，过期内容标记与级联更新。</p></div>
+              <div class="fw-step"><span class="n">5</span><b>统一提交与推送</b><p>先处理再同步，整单产物一次提交，全过程完整可追溯。</p></div>
+            </div>
+            <div class="fw-layer-head"><b>双闭环改进机制</b></div>
+            <div class="fw-fly">
+              <div><b>闭环 A · 问题自进化</b><p>每条人工问题登记入账 → 复盘评审 → 采纳的改规则并提交 → 回归验证。错过的坑，下次自动绕开。</p></div>
+              <div><b>闭环 B · 路由自进化</b><p>路由决策全记录 → 定期修订矩阵 → 回归验证准确率达标才上线。分诊越跑越准，而不是越跑越飘。</p></div>
+            </div>
+</div>
+            </div>
+            <p class="loop-note">
+              <b>反馈回流：</b>线上问题与评审意见回写知识库与评测集，
+              同类问题下一次在门禁处被自动拦住——工作流越用越准，而不是越用越飘。
+            </p>
+            <div class="evidence-cols">
+              <div>
+                <h4>知识库结构（可展开）</h4>
+                <div class="tree">
+                  <details open>
+                    <summary>编号领域文档</summary>
+                    <p>按业务域编号沉淀的领域知识，是生成与判定的唯一事实源，先检索、后推理。</p>
+                  </details>
+                  <details>
+                    <summary>覆盖矩阵</summary>
+                    <p>链路节点 × 异常分支逐格落用例，覆盖缺口一眼可见，不靠抽测兜底。</p>
+                  </details>
+                  <details>
+                    <summary>评测集与判定标准</summary>
+                    <p>固定评测集 + 明确判定标准，知识库或提示词一变，全量回归复测。</p>
+                  </details>
+                  <details>
+                    <summary>测试数据与桩</summary>
+                    <p>可复用的测试数据与外部依赖桩，保证每次运行条件一致、结论可复现。</p>
+                  </details>
+                  <details>
+                    <summary>链路检查</summary>
+                    <p>接口与资金链路的自动检查，失败直接定位到节点层。</p>
+                  </details>
+                </div>
+              </div>
+              <div>
+                <h4>评测方法（点选查看）</h4>
+                <div class="eval-tabs" id="eval-tabs" role="tablist"></div>
+                <div class="eval-panel" id="eval-panel"></div>
+              </div>
+            </div>
+          </div>
           <p class="ai-note">
-            这套实践获得了 <span class="mark">CTO 的公开肯定</span>。
             对 AI 功能的验证同样遵循测试本行的方法：
             <strong>先建评测集、定判定标准，再谈效果</strong>——
             模型输出要经得起批量复测，而不是一次演示好看。
@@ -676,13 +1143,13 @@
               </tr>
               <tr>
                 <th scope="row">接口测试</th>
-                <td>链路拆解、异常分支设计、回调与状态一致性验证，327+ 用例规模，钱包项目接口覆盖率 100%</td>
+                <td>链路拆解、异常分支设计、回调与状态一致性验证，接口用例 327+（拉卡拉项目）；OpenAPI 接口 100% 覆盖、WebAPI 主流程 100% 覆盖</td>
                 <td class="evidence">出入金全链路</td>
               </tr>
               <tr>
                 <th scope="row">自动化测试</th>
-                <td>回归分层、数据准备自动化、失败定位到接口层，280 条用例</td>
-                <td class="evidence">Atoken 自动化</td>
+                <td>Python + pytest + requests + Allure，UI/App 用 Selenium/Appium；测试环境 400+ 条（OpenAPI 300+、WebAPI 100+）每日全量约 2 小时，生产 53 条 OpenAPI 用例做灰度发版门禁；Atoken 280 条回归用例</td>
+                <td class="evidence">钱包平台自动化 / Atoken</td>
               </tr>
               <tr>
                 <th scope="row">覆盖与风险方法</th>
@@ -691,7 +1158,7 @@
               </tr>
               <tr>
                 <th scope="row">AI 评测与工具</th>
-                <td>评测集与判定标准、QA Skill、Mobile QA Console、Agent 工作流</td>
+                <td>评测集与判定标准、QA 技能、移动端测试工作台、Agent 工作流</td>
                 <td class="evidence">AI 实践</td>
               </tr>
             </tbody>
@@ -729,5 +1196,94 @@
         <span>案例细节与完整简历可面谈展开</span>
       </footer>
     </div>
+
+<script>
+      (function () {
+        var tabs = document.querySelectorAll(".fw-tab");
+        tabs.forEach(function (t) {
+          t.addEventListener("click", function () {
+            tabs.forEach(function (x) { x.setAttribute("aria-selected", "false"); });
+            t.setAttribute("aria-selected", "true");
+            document.querySelectorAll(".fw-panel").forEach(function (p) { p.classList.remove("on"); });
+            document.getElementById(t.getAttribute("data-panel")).classList.add("on");
+          });
+        });
+        var detail = document.getElementById("fw-detail");
+        document.querySelectorAll(".fw-card").forEach(function (c) {
+          c.addEventListener("click", function () {
+            if (detail) detail.innerHTML = "<b>" + c.getAttribute("data-detail").split("：")[0] + "</b>：" +
+              c.getAttribute("data-detail").split("：").slice(1).join("：");
+          });
+        });
+        var core = document.getElementById("fw-core").children;
+        var runBtn = document.getElementById("fw-run");
+        var gatePass = document.getElementById("fw-gate-pass");
+        var gateFail = document.getElementById("fw-gate-fail");
+        var gateOk = true, running = false;
+        function setGate(ok) {
+          gateOk = ok;
+          gatePass.setAttribute("aria-pressed", ok ? "true" : "false");
+          gateFail.setAttribute("aria-pressed", ok ? "false" : "true");
+        }
+        gatePass.addEventListener("click", function () { setGate(true); });
+        gateFail.addEventListener("click", function () { setGate(false); });
+        var names = ["测试点梳理：测试点与口径产出，人工确认放行",
+          "用例设计生成：准入准出校验前置产物，通过后生成用例",
+          "测试执行：接口 / Web / App 测试执行，事件全记录",
+          "测试报告：置信度判定与记录核对",
+          "结果同步：可选同步，不阻塞主链"];
+        runBtn.addEventListener("click", function () {
+          if (running) return;
+          running = true; runBtn.disabled = true;
+          for (var i = 0; i < core.length; i++) core[i].classList.remove("active", "done", "blocked");
+          var step = 0;
+          function next() {
+            if (step > 0) { core[step - 1].classList.remove("active"); core[step - 1].classList.add("done"); }
+            if (step >= core.length) {
+              detail.innerHTML = "<b>全程走完</b>：测试点梳理 → 用例设计 → 测试执行 → 测试报告 → 结果同步，测试记录完整，结论可复现。";
+              running = false; runBtn.disabled = false; runBtn.textContent = "↻ 再运行一遍";
+              return;
+            }
+            if (step === 2 && !gateOk) {
+              core[step].classList.add("blocked");
+              detail.innerHTML = "<b>准出拦截（不过不放行）</b>：测试执行入口校验未过——测试记录未审核通过或回执缺失，执行被直接拒绝，不带病往下跑。补齐后重新运行。";
+              running = false; runBtn.disabled = false; runBtn.textContent = "↻ 再运行一遍";
+              return;
+            }
+            core[step].classList.add("active");
+            detail.innerHTML = "<b>运行中</b>：" + names[step];
+            step++;
+            setTimeout(next, 900);
+          }
+          next();
+        });
+
+        var evals = [
+          { name: "触发准确率", body: "该调用的技能有没有被正确调用，不该触发的有没有乱触发。触发错了，后面生成得再好也是错的。",
+            io: "判定：评测集逐条核对期望触发 vs 实际触发" },
+          { name: "输出质量", body: "用例是否覆盖异常分支、断言是否可执行、结论是否有据。只看格式漂亮不算过，要能真的拿去测。",
+            io: "判定：覆盖矩阵空格率 + 断言可执行检查 + 人工抽检" },
+          { name: "稳定性", body: "同一输入多次运行，结论漂移是否在可接受范围内。一次演示好看不算数，批量复测稳定才算数。",
+            io: "判定：同输入重复运行，结论一致性比对" },
+          { name: "门禁规则", body: "关键项 不过不放行：任一不通过整批拦截。知识库或提示词变更后，评测集全量回归，防止改一处坏一片。",
+            io: "判定：关键项一票否决 + 变更触发全量回归" }
+        ];
+        var etabs = document.getElementById("eval-tabs");
+        var panel = document.getElementById("eval-panel");
+        evals.forEach(function (ev, i) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "eval-tab"; b.textContent = ev.name;
+          b.setAttribute("role", "tab");
+          b.setAttribute("aria-selected", i === 0 ? "true" : "false");
+          b.addEventListener("click", function () {
+            etabs.querySelectorAll(".eval-tab").forEach(function (t) { t.setAttribute("aria-selected", "false"); });
+            b.setAttribute("aria-selected", "true");
+            panel.innerHTML = "<p>" + ev.body + '</p><p class="io">' + ev.io + "</p>";
+          });
+          etabs.appendChild(b);
+        });
+        panel.innerHTML = "<p>" + evals[0].body + '</p><p class="io">' + evals[0].io + "</p>";
+      })();
+    </script>
   </body>
 </html>
