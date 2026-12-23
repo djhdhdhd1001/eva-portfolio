@@ -82,6 +82,13 @@
         color: var(--accent);
         letter-spacing: 0.06em;
       }
+      .role-en {
+        margin: 0 0 12px;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.7;
+        letter-spacing: 0.04em;
+      }
       h1 {
         margin: 0;
         font-family: var(--serif);
@@ -719,6 +726,7 @@
       #certs .cert h3 { font-size: 15px; margin: 2px 0 4px; }
       #certs .cert p { font-size: 13px; margin: 0 0 4px; }
       #certs .issuer { font-size: 11px; }
+      .fw-mobile { display: none; }
       /* ---------- mobile reading (2026-12-22) ---------- */
       @media (max-width: 640px) {
         html, body { overflow-x: hidden; }
@@ -804,6 +812,15 @@
         .matrix td.evidence { font-size: 14px; margin-top: 4px; }
         #certs .cert { padding: 14px 0; }
         footer { font-size: 13.5px; line-height: 1.7; padding-bottom: 36px; }
+        .fw { display: none; }
+        .fw-mobile { display: block; margin-top: 18px; }
+        .fw-mobile ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+        .fw-mobile li { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 16px; }
+        .fw-mobile .stage { display: flex; align-items: baseline; gap: 10px; }
+        .fw-mobile .stage span { font-family: var(--mono); font-size: 13px; color: var(--accent); font-weight: 700; }
+        .fw-mobile h4 { margin: 0; font-size: 17px; line-height: 1.5; }
+        .fw-mobile p { margin: 8px 0 0; font-size: 15px; line-height: 1.8; color: var(--ink-2); }
+        .fw-mobile .key { display: inline-block; margin-top: 10px; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; line-height: 1.6; }
       }
       @media print {
         :root {
@@ -826,13 +843,14 @@
         <div class="head-grid">
           <div>
             <p class="role">资深测试工程师 · 13 年</p>
+            <p class="role-en">Web3 Wallet · Payment</p>
             <h1>XIUMEI ZHU</h1>
             <p class="positioning">
               深耕<strong>钱包出入金</strong>与<strong>法币支付</strong>的链路测试，
               并将 <strong>AI 评测与 Agent 工作流</strong>带进日常质量工程。
               交付标准只有一条：覆盖可量化，结论可复现。
             </p>
-            <p class="contact"><a href="tel:13061960105">☎ 13061960105</a></p>
+            <p class="contact"><a href="tel:13061960105">☎ 13061960105</a> · <a href="mailto:zxm6612719@gmail.com">zxm6612719@gmail.com</a> · 随时到岗</p>
           </div>
           <ul class="domains" aria-label="专业领域">
             <li>Wallet Deposit / Withdrawal</li>
@@ -1057,7 +1075,7 @@
           <div class="evidence">
             <div class="evidence-head">
               <h3>AI 测试工作流</h3>
-              <p>从需求评审到上线验收，AI 辅助贯穿测试全周期，准入准出守底线，回归与复盘回知识库。钱包业务知识库 211 个知识块、12 个主题支撑全程。</p>
+              <p>从需求评审到上线验收，AI 辅助贯穿测试全过程，上线前过质量检查、不过不发，回归和复盘结果写回知识库。钱包业务知识库 211 个知识块、12 个主题支撑全程。</p>
             </div>
             <div class="fw">
               <div class="fw-bar">
@@ -1065,17 +1083,17 @@
                 <div class="fw-tabs" role="tablist">
                   <button class="fw-tab" type="button" role="tab" aria-selected="true" data-panel="fw-p0">总览</button>
                   <button class="fw-tab" type="button" role="tab" aria-selected="false" data-panel="fw-p1">覆盖矩阵</button>
-                  <button class="fw-tab" type="button" role="tab" aria-selected="false" data-panel="fw-p2">准入准出</button>
+                  <button class="fw-tab" type="button" role="tab" aria-selected="false" data-panel="fw-p2">质量检查</button>
                   <button class="fw-tab" type="button" role="tab" aria-selected="false" data-panel="fw-p3">回归与复盘</button>
                 </div>
-                <span class="fw-sub">从需求评审到上线验收，AI 辅助贯穿测试全周期，准入准出守底线，回归与复盘回知识库。钱包业务知识库 211 个知识块、12 个主题支撑全程。</span>
+                <span class="fw-sub">从需求评审到上线验收，AI 辅助贯穿测试全过程，上线前过质量检查、不过不发，回归和复盘结果写回知识库。钱包业务知识库 211 个知识块、12 个主题支撑全程。</span>
               </div>
               <div class="fw-panel on" id="fw-p0">
             <div class="fw-legend">
               <span><i style="background:#0e6b5c"></i>入口</span>
               <span><i style="background:#2e9e6b"></i>主流程</span>
               <span><i style="background:#c99a2e"></i>专项测试 / 挂起</span>
-              <span><i style="background:#c0392b"></i>准入准出 不过不放行</span>
+              <span><i style="background:#c0392b"></i>质量检查 不过不放行</span>
               <span><i style="background:#2456a6"></i>测试记录</span>
               <span><i style="background:#7a5fb5"></i>回归复盘 / 自动化</span>
             </div>
@@ -1106,7 +1124,7 @@
               <div class="fw-cards c5" id="fw-core">
                 <button type="button" class="fw-card " data-detail="测试点梳理：拆需求出测试点与口径，人工确认后才放行"><span class="k">测试点梳理</span><b>测试点梳理</b><span class="d">拆需求出测试点与口径，人工确认后才放行</span><span class="mono">测试点清单 · 建测试记录</span></button>
                 <button type="button" class="fw-card gatecard" data-detail="用例生成：前置检查通过才生成用例，逐格落覆盖矩阵"><span class="k">用例设计</span><b>用例生成</b><span class="d">前置检查通过才生成用例，逐格落覆盖矩阵</span><span class="mono">前置校验 · 写入测试记录</span></button>
-                <button type="button" class="fw-card gatecard" data-detail="测试执行：接口 / Web / App 入口统一过准入准出，事件全记录"><span class="k">测试执行</span><b>测试执行</b><span class="d">测试执行入口统一过准入准出，事件全记录</span><span class="mono">执行准入 · 执行记录</span></button>
+                <button type="button" class="fw-card gatecard" data-detail="测试执行：接口 / Web / App 入口统一过质量检查，事件全记录"><span class="k">测试执行</span><b>测试执行</b><span class="d">测试执行入口统一过质量检查，事件全记录</span><span class="mono">执行准入 · 执行记录</span></button>
                 <button type="button" class="fw-card gatecard" data-detail="测试报告：置信度判定 + 记录核对，没处理完不算通过"><span class="k">测试报告</span><b>测试报告</b><span class="d">置信度判定 + 记录核对，没处理完不算通过</span><span class="mono">进度校验 · 记录核对</span></button>
                 <button type="button" class="fw-card " data-detail="结果同步：同步到外部平台，可选步骤不阻塞主链"><span class="k">结果同步</span><b>结果同步</b><span class="d">用例导入外部平台，可选步骤不阻塞主链</span><span class="mono">导出 / 同步</span></button>
               </div>
@@ -1115,7 +1133,7 @@
             <div class="fw-layer">
               <div class="fw-layer-head"><b>3 · 回归与复盘</b></div>
               <div class="fw-cards c4">
-                <button type="button" class="fw-card " data-detail="回归复盘：核对产物与准入准出，全过程可追溯"><span class="k">收尾</span><b>回归复盘</b><span class="d">计划记录关闭，全过程可追溯</span><span class="mono">收尾核对</span></button>
+                <button type="button" class="fw-card " data-detail="回归复盘：核对产物与质量检查，全过程可追溯"><span class="k">收尾</span><b>回归复盘</b><span class="d">计划记录关闭，全过程可追溯</span><span class="mono">收尾核对</span></button>
                 <button type="button" class="fw-card " data-detail="回归 → 规则 → 沉淀：问题归因成规则，回写知识库与矩阵"><span class="k">回归与复盘</span><b>回归 → 规则 → 沉淀</b><span class="d">问题归因成规则，回写知识库与矩阵</span><span class="mono">同步更新</span></button>
                 <button type="button" class="fw-card " data-detail="问题登记：每条问题登记，采纳 / 不采纳 / 驳回都有结论"><span class="k">问题登记</span><b>问题登记</b><span class="d">每条问题登记处理，采纳 / 不采纳 / 驳回都有结论</span><span class="mono">问题记录</span></button>
                 <button type="button" class="fw-card gatecard" data-detail="回归校验：回归基线防漂移，规则改动先过回归再上线"><span class="k">回归校验</span><b>回归校验</b><span class="d">回归基线防漂移，规则改动先过回归再上线</span><span class="mono">回归校验</span></button>
@@ -1133,14 +1151,14 @@
               <div class="fw-panel" id="fw-p2">
             <p class="fw-note"><b>产物准入（不过不放行）</b>：个人记忆不构成锁定——关键节点在入口处强制封锁，缺前置产物或记录未处理完时，直接拒绝进入下一阶段。</p>
             <div class="fw-cards c3" style="margin-bottom:10px">
-              <button type="button" class="fw-card gatecard" data-detail="用例准入：测试点产物存在且验过、版本锁定，三道校验全过才生成用例"><span class="k">准入准出</span><b>用例准入</b><span class="d">测试点产物存在且验过、版本锁定，三道校验全过才生成用例</span><span class="mono">前置校验</span></button><button type="button" class="fw-card gatecard" data-detail="API / Web / App 执行入口：测试记录须经人工审核，执行前写回执并查口径一致性"><span class="k">准入准出</span><b>API / Web / App 执行入口</b><span class="d">测试记录须经人工审核，执行前写回执并查口径一致性</span><span class="mono">执行准入</span></button><button type="button" class="fw-card gatecard" data-detail="报告准入：判定结果与记录核对，没处理完不算通过"><span class="k">报告准入</span><b>报告准入</b><span class="d">判定结果与记录核对，没处理完不算通过</span><span class="mono">记录全阶段核对</span></button>
+              <button type="button" class="fw-card gatecard" data-detail="用例准入：测试点产物存在且验过、版本锁定，三道校验全过才生成用例"><span class="k">质量检查</span><b>用例准入</b><span class="d">测试点产物存在且验过、版本锁定，三道校验全过才生成用例</span><span class="mono">前置校验</span></button><button type="button" class="fw-card gatecard" data-detail="API / Web / App 执行入口：测试记录须经人工审核，执行前写回执并查口径一致性"><span class="k">质量检查</span><b>API / Web / App 执行入口</b><span class="d">测试记录须经人工审核，执行前写回执并查口径一致性</span><span class="mono">执行准入</span></button><button type="button" class="fw-card gatecard" data-detail="报告准入：判定结果与记录核对，没处理完不算通过"><span class="k">报告准入</span><b>报告准入</b><span class="d">判定结果与记录核对，没处理完不算通过</span><span class="mono">记录全阶段核对</span></button>
             </div>
             <div class="fw-cards c3" style="margin-bottom:18px">
               <button type="button" class="fw-card gatecard" data-detail="提交前回归校验：回归基准集防漂移，模型或规则改动导致结论漂移即拦截"><span class="k">提交前校验</span><b>提交前回归校验</b><span class="d">回归基准集防漂移，模型或规则改动导致结论漂移即拦截</span><span class="mono">回归校验 · 结论不漂移</span></button>
             </div>
             <div class="fw-layer-head"><b>测试记录的生命周期</b></div>
             <div class="fw-table-wrap"><table class="fw-table">
-              <thead><tr><th>阶段</th><th>记录内容</th><th>准入准出 / 校验</th></tr></thead>
+              <thead><tr><th>阶段</th><th>记录内容</th><th>质量检查 / 校验</th></tr></thead>
               <tbody>
                 <tr><th>测试点梳理出口</th><td>建账 → 写测试点 → 发链接，出口记准入检查</td><td>口径与测试点一致才放行</td></tr>
                 <tr><th>用例设计出口</th><td>写用例入测试记录 → 发链接，出口记准出审核通过</td><td>未审核通过不进测试执行</td></tr>
@@ -1164,6 +1182,17 @@
             </div>
 </div>
             </div>
+            <div class="fw-mobile" aria-label="AI 测试工作流七个阶段">
+              <ol>
+                <li><div class="stage"><span>01</span><h4>需求评审</h4></div><p>识别需求来源与类型，判定走快速验证、完整测试还是缺陷复测。</p><span class="key">211 知识块 · 12 个主题</span></li>
+                <li><div class="stage"><span>02</span><h4>测试计划</h4></div><p>用覆盖矩阵决定每一步跑多深，计划先行。</p><span class="key">7 类需求 × 6 环节</span></li>
+                <li><div class="stage"><span>03</span><h4>测试点梳理</h4></div><p>拆需求出测试点与口径，人工确认后才放行。</p><span class="key">人工确认后放行</span></li>
+                <li><div class="stage"><span>04</span><h4>用例设计</h4></div><p>前置检查通过才生成用例，逐格落覆盖矩阵。</p><span class="key">质量检查</span></li>
+                <li><div class="stage"><span>05</span><h4>测试执行</h4></div><p>接口、Web、App 入口统一过质量检查，事件全记录。</p><span class="key">400+ 自动化用例（测试环境）</span></li>
+                <li><div class="stage"><span>06</span><h4>测试报告</h4></div><p>置信度判定加记录核对，没处理完不算通过。</p><span class="key">记录核对</span></li>
+                <li><div class="stage"><span>07</span><h4>回归与复盘</h4></div><p>问题归因成规则，回写知识库与矩阵；回归基线防漂移。</p><span class="key">回归校验</span></li>
+              </ol>
+            </div>
             <p class="loop-note">
               <b>反馈回流：</b>线上问题与评审意见回写知识库与评测集，
               同类问题下一次在门禁处被自动拦住——工作流越用越准，而不是越用越飘。
@@ -1174,7 +1203,7 @@
                 <div class="tree">
                   <details open>
                     <summary>编号领域文档</summary>
-                    <p>按业务域编号沉淀的领域知识，是生成与判定的唯一事实源，先检索、后推理。</p>
+                    <p>按业务域整理好的业务知识，生成用例和下结论前先查这里，查不到就说查不到。</p>
                   </details>
                   <details>
                     <summary>覆盖矩阵</summary>
@@ -1254,23 +1283,18 @@
         <section id="certs">
           <div class="sec-head">
             <h2>证书</h2>
-            <p>持续学习的可查证记录。</p>
+            <p>AI 工具使用能力的辅助证明。</p>
           </div>
           <div class="certs">
             <div class="cert">
               <p class="issuer">GOOGLE</p>
               <h3>Gemini Certified Educator</h3>
-              <p>通过认证考试，系统掌握 Gemini 在教学与工作流中的应用。</p>
+              <p>通过认证考试，日常用 Gemini 辅助测试工作流。</p>
               <a
                 href="https://edu.google.accredible.com/c2c0e45a-0299-40e3-835d-48aec6c9362e#acc.s8EepuH1"
                 target="_blank"
                 rel="noopener"
               >查看证书</a>
-            </div>
-            <div class="cert">
-              <p class="issuer">SEMRUSH</p>
-              <h3>Semrush 认证</h3>
-              <p>通过 Semrush 官方认证考试，证书有效期至 2027 年 12 月 15 日。</p>
             </div>
           </div>
         </section>
@@ -1314,7 +1338,7 @@
         gatePass.addEventListener("click", function () { setGate(true); });
         gateFail.addEventListener("click", function () { setGate(false); });
         var names = ["测试点梳理：测试点与口径产出，人工确认放行",
-          "用例设计生成：准入准出校验前置产物，通过后生成用例",
+          "用例设计生成：质量检查校验前置产物，通过后生成用例",
           "测试执行：接口 / Web / App 测试执行，事件全记录",
           "测试报告：置信度判定与记录核对",
           "结果同步：可选同步，不阻塞主链"];
