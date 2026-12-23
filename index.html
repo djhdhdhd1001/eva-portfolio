@@ -83,7 +83,7 @@
         letter-spacing: 0.06em;
       }
       .role-en {
-        margin: 0 0 12px;
+        margin-left: 10px;
         font-size: 15px;
         font-weight: 600;
         line-height: 1.7;
@@ -842,8 +842,7 @@
       <header>
         <div class="head-grid">
           <div>
-            <p class="role">资深测试工程师 · 13 年</p>
-            <p class="role-en">Web3 Wallet · Payment</p>
+            <p class="role">资深测试工程师 · 13 年 <span class="role-en">Web3 Wallet · Payment</span></p>
             <h1>XIUMEI ZHU</h1>
             <p class="positioning">
               深耕<strong>钱包出入金</strong>与<strong>法币支付</strong>的链路测试，
@@ -873,28 +872,20 @@
           <span class="label">测试工程经验</span>
         </div>
         <div>
-          <span class="num">327<em>+</em></span>
-          <span class="label">接口测试用例</span>
+          <span class="num">1,898</span>
+          <span class="label">提交 Bug 单（近 4 年）</span>
         </div>
         <div>
           <span class="num">280</span>
-          <span class="label">自动化回归用例</span>
+          <span class="label">自动化回归用例（Atoken）</span>
         </div>
         <div>
           <span class="num">1.5天<em>→</em>2h</span>
-          <span class="label">回归周期压缩</span>
-        </div>
-        <div>
-          <span class="num">99.8<em>%</em></span>
-          <span class="label">法币支付成功率</span>
+          <span class="label">回归周期压缩（Atoken）</span>
         </div>
         <div>
           <span class="num">400<em>+</em></span>
           <span class="label">自动化用例（测试环境）</span>
-        </div>
-        <div>
-          <span class="num">100<em>%</em></span>
-          <span class="label">OpenAPI 接口 / WebAPI 主流程覆盖</span>
         </div>
       </div>
 
@@ -909,7 +900,7 @@
             <div class="case-side">
               <span class="tag">钱包</span>
               <h3>出入金全链路测试</h3>
-              <p class="metric">覆盖 <b>入金确认</b> 与 <b>出金到账</b> 两条资金链路<br />OpenAPI 接口 <b>100%</b> 覆盖<br />WebAPI 主流程 <b>100%</b> 覆盖</p>
+              <p class="metric">覆盖 <b>入金确认</b> 与 <b>出金到账</b> 两条资金链路</p>
             </div>
             <div class="case-body">
               <div class="step">
@@ -935,7 +926,7 @@
               <div class="step">
                 <h4>成果</h4>
                 <p>
-                  覆盖口径写清：<strong>OpenAPI 接口 100% 覆盖、WebAPI 主流程 100% 覆盖</strong>；出入金全链路形成可复现的用例集，异常分支有据可查；
+                  出入金全链路用例覆盖完整，异常分支逐节点有据可查，自动化用例持续补齐；223 个需求任务全程跟测，平均每个拆约 8 张场景 Bug，近 4 年提交 Bug 单 1,898 张、已关闭 1,867 张；
                   上线前回归按节点逐段放行，资金状态全程可追溯。
                 </p>
               </div>
@@ -946,7 +937,7 @@
             <div class="case-side">
               <span class="tag">法币支付</span>
               <h3>Invoice / WebPay / Circle 三通道对接</h3>
-              <p class="metric">支付成功率 <b>99.8%</b></p>
+              <p class="metric">三通道 <b>Invoice / WebPay / Circle</b></p>
             </div>
             <div class="case-body">
               <div class="step">
@@ -968,7 +959,6 @@
               <div class="step">
                 <h4>成果</h4>
                 <p>
-                  三通道法币支付成功率达到 <strong>99.8%</strong>；
                   矩阵沉淀为后续通道接入的标准验收模板，新通道照表执行即可。
                 </p>
               </div>
@@ -1036,7 +1026,7 @@
                 <p>
                   生产环境保留 <strong>53 条 OpenAPI 用例</strong>覆盖对外主要流程；
                   灰度发布后先跑线上回归，通过再全量发布，自动化成为发版门禁。
-                  覆盖口径同步写清：<strong>OpenAPI 接口 100% 覆盖、WebAPI 主流程 100% 覆盖</strong>。
+                  自动化用例持续补齐，测试环境 400+ 条每日全量执行。
                 </p>
               </div>
             </div>
@@ -1258,7 +1248,7 @@
               </tr>
               <tr>
                 <th scope="row">接口测试</th>
-                <td>链路拆解、异常分支设计、回调与状态一致性验证，接口用例 327+（拉卡拉项目）；OpenAPI 接口 100% 覆盖、WebAPI 主流程 100% 覆盖</td>
+                <td>链路拆解、异常分支设计、回调与状态一致性验证</td>
                 <td class="evidence">出入金全链路</td>
               </tr>
               <tr>
@@ -1268,7 +1258,7 @@
               </tr>
               <tr>
                 <th scope="row">覆盖与风险方法</th>
-                <td>覆盖矩阵、风险分级、边界与异常专项，法币支付成功率 99.8%</td>
+                <td>覆盖矩阵、风险分级、边界与异常专项</td>
                 <td class="evidence">三通道对接</td>
               </tr>
               <tr>
@@ -1303,7 +1293,6 @@
       <footer>
         <span class="who">XIUMEI ZHU</span>
         <span>资深测试工程师 · 钱包 / 法币支付 / AI 评测</span>
-        <span>案例细节与完整简历可面谈展开</span>
       </footer>
     </div>
 
